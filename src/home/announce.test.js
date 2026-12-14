@@ -30,6 +30,21 @@ describe('announcement dismissal storage', () => {
     expect(isDismissed('k', brokenStorage)).toBe(false);
     expect(isDismissed('k', null)).toBe(false);
   });
+
+  it('never throws when merely reading localStorage throws (site data blocked)', () => {
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get() { throw new Error('SecurityError'); },
+    });
+    try {
+      expect(isDismissed('k')).toBe(false);
+      expect(() => dismiss('k')).not.toThrow();
+    } finally {
+      if (before) Object.defineProperty(globalThis, 'localStorage', before);
+      else delete globalThis.localStorage;
+    }
+  });
 });
 
 describe('announcement and Research link wiring', () => {

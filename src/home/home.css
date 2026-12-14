@@ -64,7 +64,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
 .hm .mark { display: block; height: var(--mark-h, 48px); width: auto; aspect-ratio: 99.33 / 123.98; color: var(--cream); overflow: visible; }
 
 /* ---------- Header plate: the live site's mountain, drawn in like a sketch ---------- */
-.hm .plate { position: relative; margin: 0 calc(var(--gutter) * -1); }
+.hm .plate { position: relative; margin: 0 calc(var(--gutter) * -1); pointer-events: none; } /* decorative; must not cover the announcement's dismiss button */
 .hm .scene { display: block; width: 100%; height: auto; overflow: hidden; opacity: 0.5; }
 /* the line art was drawn cream-on-black: render it as black ink on white */
 .hm .scene image { filter: brightness(0); }

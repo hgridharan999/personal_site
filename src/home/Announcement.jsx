@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { dismiss, isDismissed } from './announce';
-import { ANNOUNCEMENT, NBSP } from './content';
+import { ANNOUNCEMENT } from './content';
 import { SmartLink } from './rows';
 
 /**
@@ -16,10 +16,7 @@ export default function Announcement() {
 
   return (
     <aside className="wrap ann" aria-label="Announcement">
-      <SmartLink className="ann-link" href={href}>
-        {text}
-        <span aria-hidden="true">{NBSP}→</span>
-      </SmartLink>
+      <SmartLink className="ann-link" href={href} arrow>{text}</SmartLink>
       <button
         type="button"
         className="ann-x"
@@ -27,6 +24,9 @@ export default function Announcement() {
         onClick={() => {
           dismiss(storageKey);
           setHidden(true);
+          // The button is about to unmount; hand focus to the next control, the header's first
+          // contact link, so keyboard and screen-reader users keep their place.
+          document.querySelector('.hm .act a')?.focus();
         }}
       >
         <span aria-hidden="true">×</span>

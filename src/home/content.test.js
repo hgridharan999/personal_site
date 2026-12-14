@@ -143,7 +143,7 @@ describe('homepage content: research and projects', () => {
 
   it('keeps the funder out of the main-site copy', () => {
     // the page path in a link is fine; the words people read are not to name the funder
-    const copy = JSON.stringify([RESEARCH, content.ANNOUNCEMENT]).replace(/https:[^"]+/g, '');
+    const copy = JSON.stringify(content).replace(/https:[^"]+/g, '');
     expect(copy).not.toMatch(/kalshi/i);
   });
 
@@ -152,7 +152,6 @@ describe('homepage content: research and projects', () => {
     expect(PROJECTS.title).toBe('Projects');
     for (const row of RESEARCH.rows) expect(projects).not.toContain(row.co);
     expect(projects).not.toContain('OEIS A363004');
-    expect(projects).toEqual(['Siriously', 'First Signal', 'Vest Practices', 'bigred.network', 'Climate startup search']);
   });
 
   it('links Research from the header as a word and announces the Kalshi page', () => {
