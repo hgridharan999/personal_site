@@ -12,6 +12,8 @@
 
 /* ---------- Header: the mark beside the name, linking home ---------- */
 .sp .sp-top { padding-top: 28px; }
+.sp .sp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sp .sp-research { margin-right: -10px; }
 .sp .sp-home { --mark-h: 32px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
 .sp .sp-name { font: 600 18px/1 var(--sans); letter-spacing: -0.03em; color: var(--cream); }
 .sp .sp-hari { font: italic 400 1.2em/0.95 var(--serif); letter-spacing: 0; color: var(--tan); }

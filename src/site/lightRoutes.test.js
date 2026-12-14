@@ -95,7 +95,7 @@ describe('App.jsx routes', () => {
 });
 
 describe('no cookie notice', () => {
-  it('mounts no consent banner: the public site sets no cookies and keeps no preferences', () => {
+  it('mounts no consent banner: the public site sets no cookies and keeps no preferences beyond one dismissal flag', () => {
     expect(read('src/App.jsx')).not.toMatch(/CookieConsent/);
   });
 });

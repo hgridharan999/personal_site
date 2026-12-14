@@ -126,8 +126,45 @@ describe('homepage content: links', () => {
   });
 });
 
+describe('homepage content: research and projects', () => {
+  const { RESEARCH, PROJECTS, RESEARCH_URL } = content;
+
+  it('has a Research section of two plain cards, each linking out to the research site', () => {
+    expect(RESEARCH.title).toBe('Research');
+    expect(RESEARCH.rows.map((row) => row.co)).toEqual(['Texas governor upset', 'OEIS A363004']);
+    for (const row of RESEARCH.rows) {
+      expect(row.body, row.co).toBeUndefined();
+      expect(row.coHref, row.co).toMatch(/^https:\/\/research\.harigridharan\.com\//);
+      expect(row.loc, row.co).toMatch(/^(In progress|Published)$/);
+      expect(row.when, row.co).toBeTruthy();
+    }
+    expect(RESEARCH_URL).toBe('https://research.harigridharan.com');
+  });
+
+  it('keeps the funder out of the main-site copy', () => {
+    // the page path in a link is fine; the words people read are not to name the funder
+    const copy = JSON.stringify([RESEARCH, content.ANNOUNCEMENT]).replace(/https:[^"]+/g, '');
+    expect(copy).not.toMatch(/kalshi/i);
+  });
+
+  it('puts nothing in both Projects and Research', () => {
+    const projects = PROJECTS.rows.map((row) => row.co);
+    expect(PROJECTS.title).toBe('Projects');
+    for (const row of RESEARCH.rows) expect(projects).not.toContain(row.co);
+    expect(projects).not.toContain('OEIS A363004');
+    expect(projects).toEqual(['Siriously', 'First Signal', 'Vest Practices', 'bigred.network', 'Climate startup search']);
+  });
+
+  it('links Research from the header as a word and announces the Kalshi page', () => {
+    expect(content.HEADER.actions.research).toEqual({ label: 'Research', href: RESEARCH_URL });
+    expect(content.ANNOUNCEMENT.href).toBe(`${RESEARCH_URL}/kalshi-texas-governor`);
+    expect(content.ANNOUNCEMENT.storageKey).toBe('hg:announce:research-2026-12');
+    expect(content.ANNOUNCEMENT.text).not.toMatch(/[\u2014\u00B7]/);
+  });
+});
+
 describe('homepage content: row shape', () => {
-  const sections = [content.EXPERIENCE, content.ON_CAMPUS, content.PROJECTS, content.OFF_CLOCK];
+  const sections = [content.EXPERIENCE, content.ON_CAMPUS, content.RESEARCH, content.PROJECTS, content.OFF_CLOCK];
 
   it('gives every section an id, a title and rows with a unique name', () => {
     for (const section of sections) {

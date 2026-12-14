@@ -23,6 +23,9 @@ const nb = (text) => text.replaceAll(' ', _);
 /** The resume is a static file in public/. It is linked with a plain <a>, never a router link. */
 export const RESUME_HREF = '/Hari_Gridharan_Resume.pdf';
 
+/** The research site: its own site on a subdomain, so links to it are external. */
+export const RESEARCH_URL = 'https://research.harigridharan.com';
+
 /** Screen-reader suffixes that explain what a link does. */
 export const A11Y = {
   newTab: ' (opens in new tab)',
@@ -44,6 +47,8 @@ export const HEADER = {
     resume: { label: 'Resume', href: RESUME_HREF, icon: 'file', sr: A11Y.pdf },
     // the one word in the icon row: the essays and theses live on /writing
     writing: { label: 'Writing', href: '/writing' },
+    // the research site is its own site, so this one opens in a new tab and carries the ↗
+    research: { label: 'Research', href: RESEARCH_URL },
     email: { label: 'Email', href: 'mailto:hg532@cornell.edu', icon: 'mail' },
     social: [
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/harigridharan1/', icon: 'linkedin' },
@@ -189,9 +194,44 @@ export const ON_CAMPUS = {
   ],
 };
 
+// Question-driven work with findings. Each row is a short card that links out to its page on the
+// research site: status in the quiet line under the title, the date on the right. The funder is
+// named only in the disclosure on those pages, so the titles here stay neutral.
+export const RESEARCH = {
+  id: 'research',
+  title: 'Research',
+  rows: [
+    {
+      co: 'Texas governor upset',
+      coHref: `${RESEARCH_URL}/kalshi-texas-governor`,
+      loc: 'In progress',
+      when: nb('Dec 2026'),
+      lead: 'How fast stocks priced',
+      rest: ` the Texas governor${_}upset.`,
+    },
+    {
+      co: 'OEIS A363004',
+      coHref: `${RESEARCH_URL}/gilbreath`,
+      loc: 'Published',
+      when: nb('Jul 2026'),
+      lead: 'Computed a new term',
+      rest: ` tied to Gilbreath’s${_}conjecture.`,
+    },
+  ],
+};
+
+// The slim line above the header on the homepage. Bump the key's suffix for the next announcement
+// so an earlier dismissal does not hide it.
+export const ANNOUNCEMENT = {
+  text: 'New research: how Wall Street priced the Texas governor upset',
+  href: `${RESEARCH_URL}/kalshi-texas-governor`,
+  storageKey: 'hg:announce:research-2026-12',
+  dismissLabel: 'Dismiss announcement',
+};
+
 export const PROJECTS = {
   id: 'projects',
-  title: 'Projects & research',
+  title: 'Projects',
   rows: [
     {
       co: 'Siriously',
@@ -284,19 +324,6 @@ export const PROJECTS = {
         { label: 'Demo', href: '/climate-search', sr: ' for climate startup search' },
         { label: 'Repo', href: 'https://github.com/hgridharan999/climate_tech_discovery_backend' },
       ],
-    },
-    {
-      co: 'OEIS A363004',
-      coHref: 'https://oeis.org/A363004',
-      loc: 'Number theory',
-      when: nb('Jul 2026'),
-      lead: 'Computed a new term',
-      rest: ` tied to Gilbreath’s${_}conjecture.`,
-      body: [
-        'Take the primes, write the gaps between neighbors, then the gaps between those gaps, and so on. Gilbreath’s conjecture says every row starts with 1. It’s been checked for hundreds of billions of rows but never proved.',
-        'A363004 counts how many sequences of distinct numbers have the same all-ones pattern. I wrote the search that found the 12th term, 9,290,399,173, and the OEIS now credits it to me.',
-      ],
-      meta: ['Python'],
     },
   ],
 };
