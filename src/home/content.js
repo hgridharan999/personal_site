@@ -206,8 +206,8 @@ export const RESEARCH = {
       coHref: `${RESEARCH_URL}/kalshi-texas-governor`,
       loc: 'In progress',
       when: nb('Dec 2026'),
-      lead: 'How fast stocks priced',
-      rest: ` the Texas governor${_}upset.`,
+      lead: 'Did power stocks price it in',
+      rest: ` before election${_}night?`,
     },
     {
       co: 'OEIS A363004',
