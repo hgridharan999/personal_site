@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 
-import { EXPERIENCE, OFF_CLOCK, ON_CAMPUS, PROJECTS, SKILLS } from './content';
+import { EXPERIENCE, OFF_CLOCK, ON_CAMPUS, PROJECTS, RESEARCH, SKILLS } from './content';
+import Announcement from './Announcement';
 import Header from './Header';
 import KiliEnding from './kili/KiliEnding';
 import NextClimb from './kili/NextClimb';
@@ -22,10 +23,12 @@ export default function HomePage() {
 
   return (
     <div className="hm" ref={root}>
+      <Announcement />
       <Header />
       <main className="wrap">
         <RowSection section={EXPERIENCE} />
         <RowSection section={ON_CAMPUS} />
+        <RowSection section={RESEARCH} />
         <RowSection section={PROJECTS} />
         <WritingSection />
         <RowSection section={OFF_CLOCK} />

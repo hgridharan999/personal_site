@@ -18,6 +18,7 @@ const sections = [
     body: [
       'This site sets no cookies and uses no advertising or behavioral tracking. It uses Vercel Web Analytics to count page views, which works without cookies and does not identify you.',
       'The climate startup search keeps a random id for the current tab in your browser’s session storage, so it can count which results get clicked. It is not linked to you and is gone when you close the tab.',
+      'If you dismiss the announcement at the top of the homepage, your browser’s local storage keeps one small flag saying so, so the line stays hidden next time. It stays on your device, is not linked to you, and you can clear it any time in your browser.',
     ],
   },
   {

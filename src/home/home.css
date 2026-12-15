@@ -64,7 +64,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
 .hm .mark { display: block; height: var(--mark-h, 48px); width: auto; aspect-ratio: 99.33 / 123.98; color: var(--cream); overflow: visible; }
 
 /* ---------- Header plate: the live site's mountain, drawn in like a sketch ---------- */
-.hm .plate { position: relative; margin: 0 calc(var(--gutter) * -1); }
+.hm .plate { position: relative; margin: 0 calc(var(--gutter) * -1); pointer-events: none; } /* decorative; must not cover the announcement's dismiss button */
 .hm .scene { display: block; width: 100%; height: auto; overflow: hidden; opacity: 0.5; }
 /* the line art was drawn cream-on-black: render it as black ink on white */
 .hm .scene image { filter: brightness(0); }
@@ -114,6 +114,17 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
   font: 400 14px/1 var(--sans); letter-spacing: -0.1px; color: var(--soft); text-decoration: none;
 }
 .hm .act-txt:focus-visible { color: var(--tan); outline-offset: 0; border-radius: 6px; }
+/* ---------- Announcement: one slim line above the header, in the section-label grey ---------- */
+.hm .ann { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding-top: 6px; font: 400 13px/1.5 var(--sans); color: var(--muted); }
+.hm .ann-link { min-width: 0; padding: 8px 0; color: var(--muted); }
+.hm .ann-link:hover { color: var(--tan); }
+.hm .ann-x {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; margin-right: -10px; padding: 0; border: 0; border-radius: 6px;
+  background: none; color: var(--muted); font: 400 20px/1 var(--sans); cursor: pointer;
+}
+.hm .ann-x:hover, .hm .ann-x:focus-visible { color: var(--tan); }
+.hm .ann-x:focus-visible { outline: 2px solid var(--tan); outline-offset: 0; }
 /* a plain button, used by the climate page's retry */
 .hm .btn {
   display: inline-flex; align-items: center; justify-content: center;
