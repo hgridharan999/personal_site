@@ -207,7 +207,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
                 linear-gradient(CanvasText, CanvasText) center / 1.5px 100% no-repeat;
   }
 }
-.hm .note { margin: 6px 0 0; font-size: 13px; color: var(--soft); }
+.hm .note { margin: 6px 0 0; font-size: 13px; color: var(--soft); text-wrap: pretty; }
 .hm .also { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--soft); text-wrap: pretty; }
 .hm .xp .body {
   margin: -2px 0 12px; padding: 2px 0 2px 14px;
@@ -234,7 +234,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 0; padding: 7px 0; text-decoration: none;
 }
-.hm .rl .lab { font-weight: 500; color: var(--cream); }
+.hm .rl .lab { font-weight: 500; color: var(--cream); text-wrap: pretty; }
 .hm .rl .val {
   text-align: right; overflow-wrap: anywhere; color: var(--muted);
   font: 400 13px/1.5 var(--sans);
@@ -256,7 +256,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
   .hm header.wrap { position: relative; }
   .hm .scene--strip { display: none; }
   .hm .scene--peak { display: block; }
-  .hm .plate { position: absolute; top: -10px; right: var(--gutter); width: 40%; margin: 0; padding: 0; }
+  .hm .plate { position: absolute; top: -36px; right: var(--gutter); width: 40%; margin: 0; padding: 0; }
   .hm .plate::after {
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 38%, var(--bg) 80%),
                 linear-gradient(to right, var(--bg) 0%, rgba(255, 255, 255, 0) 35%);

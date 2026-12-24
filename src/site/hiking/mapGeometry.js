@@ -106,8 +106,8 @@ const BOUNDS = { ca: CA_BOUNDS, wa: WA_BOUNDS, co: CO_BOUNDS };
 const OUTLINES = { ca: CA_OUTLINE, wa: WA_OUTLINE, co: CO_OUTLINE };
 const BOXES = { ca: CA_BOX, wa: WA_BOX, co: CO_BOX };
 const NAMES = { ca: 'California', wa: 'Washington', co: 'Colorado' };
-// how far above its box each name sits (Washington's box starts high, so its name hugs it)
-const LABEL_RISE = { ca: 22, wa: 18, co: 22 };
+// all three names share one baseline, above the tallest box (Washington's)
+const LABEL_Y = 28;
 const MIN_PIN_GAP = 62;
 
 // Washington first (its box overlaps California's longitude), then everything west of -114 is California.
@@ -148,7 +148,7 @@ export function layoutMap(hikes) {
   const project = Object.fromEntries(STATES.map((s) => [s, makeProjector(BOUNDS[s], BOXES[s])]));
   const paths = STATES.map((s) => ({ key: s, d: toPath(OUTLINES[s], project[s]) }));
   const labels = STATES.map((s) => ({
-    key: s, text: NAMES[s], x: BOXES[s].x + BOXES[s].w / 2, y: BOXES[s].y - LABEL_RISE[s],
+    key: s, text: NAMES[s], x: BOXES[s].x + BOXES[s].w / 2, y: LABEL_Y,
   }));
   const pins = hikes.flatMap((hike, i) => {
     if (!hike.coords) return [];

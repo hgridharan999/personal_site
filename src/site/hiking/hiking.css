@@ -49,6 +49,7 @@
 .sp .sp-map-label { fill: var(--muted); font: 500 var(--lab, 26px) var(--sans); letter-spacing: 0; }
 .sp .sp-pin { cursor: pointer; outline: none; }
 .sp .sp-map .sp-pin:focus-visible { outline: none; }
+.sp .sp-pin-hit { fill: transparent; stroke: none; }
 .sp .sp-pin-dot { fill: #fff; stroke: var(--muted); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 .sp .sp-pin-ring { fill: none; stroke: var(--tan); stroke-width: 2px; vector-effect: non-scaling-stroke; opacity: 0; }
 .sp .sp-pin text { fill: var(--cream); font: 600 24px var(--sans); letter-spacing: 0; pointer-events: none; user-select: none; }
@@ -61,7 +62,7 @@
 .sp .sp-pin[aria-hidden="true"] { opacity: 0; visibility: hidden; pointer-events: none; }
 /* the map shrinks with its column, so on a phone or in the 340px column the pins grow to stay legible */
 @container (max-width: 520px) {
-  .sp .sp-map { --pk: 1.25; --lab: 30px; }
+  .sp .sp-map { --pk: 1.4; --lab: 30px; }
 }
 
 /* ---------- Photo and thumbnails ---------- */

@@ -29,6 +29,7 @@ function Pin({ pin, active, visible, onSelect }) {
       onClick={choose}
       onKeyDown={onKeyDown}
     >
+      <circle className="sp-pin-hit" r={32} />
       <circle className="sp-pin-ring" r={r + 7} />
       <circle className="sp-pin-dot" r={r} />
       <text textAnchor="middle" dominantBaseline="central">{number}</text>
@@ -53,7 +54,7 @@ export default function HikeMap({ hikes, active, visible, onSelect }) {
           <Pin key={pin.i} pin={pin} active={pin.i === active} visible={visible.has(pin.i)} onSelect={onSelect} />
         ))}
       </svg>
-      <p className="sp-status">Pins show the open states.</p>
+      <p className="sp-status">Pick a hike or tap a pin.</p>
     </div>
   );
 }
