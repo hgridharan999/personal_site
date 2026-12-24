@@ -29,7 +29,7 @@ export function ResearchLink() {
  * `wide` opens the column to 1040px for the two-column pages. The private pages that share this
  * look (/login, /nightly) pass `noindex` to stay out of search indexes and `footer={false}` to
  * leave out the public contact footer and the Research link. Essays pass `pitch={false}` to keep the footer's contact
- * links but drop its internship line.
+ * links but drop its contact line.
  */
 export default function SiteShell({ title, docTitle = title, intro, wide = false, noindex = false, footer = true, pitch = true, children }) {
   useHomeDocument();

@@ -36,7 +36,7 @@ function Actions() {
 }
 
 /**
- * The lockup: the hg mark beside the name, then affiliation, what he is looking for and the contact
+ * The lockup: the hg mark beside the name, then affiliation, what is next for him and the contact
  * icons. On wide screens the mountain plate sits behind the right-hand side.
  */
 export default function Header() {
@@ -54,8 +54,9 @@ export default function Header() {
           <span className="aff-a nw">{affiliation.school}</span>
           <span className="aff-sep">{NBSP}· </span>
           <span className="nw">{affiliation.fellowship}</span>
-          {' · '}
-          <span className="nw">{affiliation.major}</span>
+          {/* hidden on phones like the school separator; the major takes its own line there */}
+          <span className="aff-sep">{NBSP}· </span>
+          <span className="aff-c nw">{affiliation.major}</span>
         </p>
         <p className="seek">
           <span className="seek-intro">{seek.intro}</span>

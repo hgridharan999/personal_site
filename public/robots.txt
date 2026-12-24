@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /me
 Disallow: /login
+Disallow: /nightly
 
 Sitemap: https://www.harigridharan.com/sitemap.xml

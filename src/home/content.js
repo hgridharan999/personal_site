@@ -40,8 +40,9 @@ export const HEADER = {
     major: `Applied Economics, AI${_}minor`,
   },
   seek: {
-    intro: `Co-founder @ Loadstone${_}Labs`,
-    rest: ` · S27 internships in strategy, investing, BA, PM${_}→${_}NYC/SF`,
+    // one plain sentence in one colour: a blue tail read as a link
+    intro: `Joining Etched as an intern in January${_}2027.`,
+    rest: '',
   },
   actions: {
     resume: { label: 'Resume', href: RESUME_HREF, icon: 'file', sr: A11Y.pdf },
@@ -62,21 +63,28 @@ export const EXPERIENCE = {
   title: 'Experience',
   rows: [
     {
+      role: 'Acceleration team intern',
+      co: 'Etched',
+      coHref: 'https://www.etched.com/',
+      when: nb('Jan 2027 – Jul 2027'),
+      meta: ['San Jose, CA'],
+    },
+    {
       role: 'CEO & Co-Founder',
       co: `Loadstone${_}Labs`,
       coHref: 'https://loadstonelabs.com/',
-      when: nb('Feb 2026 – now'),
+      when: nb('Feb 2026 – Dec 2026'),
       lead: 'Venture-backed',
       rest: ` water-rights data${_}platform.`,
       body: [
-        'Run a data platform for Western U.S. water rights that brings rights workflow, basin intelligence and transaction infrastructure into one place.',
-        'Architected a pipeline that ingests 132,000+ live water-rights records a day from 44 Colorado counties into one unified schema.',
+        'Loadstone is a data platform for water rights in the Western U.S. It brings the rights workflow, basin intelligence and transaction infrastructure into one place.',
+        'Built the pipeline that pulled 132,000+ live water-rights records a day from 44 Colorado counties into one schema.',
         [
-          'Secured venture backing and grants from ',
+          'Won venture backing and grants from ',
           { text: 'AWS', href: 'https://aws.amazon.com/' },
           ' and ',
           { text: `LvlUp${_}Ventures`, href: 'https://www.lvlup.vc/' },
-          ' by sizing the market and building a unit-economics model.',
+          ' by sizing the market and building the unit-economics model.',
         ],
       ],
       meta: ['Ithaca, NY'],
@@ -89,9 +97,9 @@ export const EXPERIENCE = {
       lead: 'Built a CRM tool',
       rest: ` for Fortune${_}100 contracts.`,
       body: [
-        'Supported an eight-figure book of Fortune 100 client contracts, tracking scope, deliverables and renewal terms across accounts.',
-        'Built a custom CRM tool that replaced manual contract tracking and centralized account status for the full client services team.',
-        'Managed client and contract data in Salesforce and produced executive-ready PowerPoint decks for global cross-functional teams.',
+        'Tracked scope, deliverables and renewal terms on an eight-figure book of Fortune 100 client contracts.',
+        'Built a CRM tool that replaced tracking contracts by hand, so the whole client services team could see each account’s status in one place.',
+        'Handled client and contract data in Salesforce, and made executive-ready PowerPoint decks for global, cross-functional teams.',
       ],
       meta: ['New York, NY', 'Hybrid'],
     },
@@ -99,12 +107,12 @@ export const EXPERIENCE = {
       role: 'Operations & Strategy Intern',
       co: `Midian${_}Partners`,
       when: nb('Jun 2026 – Jul 2026'),
-      lead: 'Lender partners 6 to 25+',
-      rest: `, revenue up${_}310%.`,
+      lead: 'Grew a lender network',
+      rest: ` from 6 to 25+${_}partners.`,
       body: [
-        'Grew an early-stage mortgage fintech’s lender network from 6 to 25+ partners in under five weeks as revenue increased 310%.',
-        'Negotiated with partner executives, building a 14-agreement comparative dataset to counter an above-market recapture clause.',
-        'Led a build-vs-buy evaluation of a core data integration on architecture, coverage and liability terms, saving an estimated $25K.',
+        'Grew an early-stage mortgage fintech’s lender network from 6 to 25+ partners in under five weeks. Revenue rose 310% in that time.',
+        'Compared 14 agreements side by side to push back on an above-market recapture clause in talks with partner executives.',
+        'Led the build-vs-buy review of a core data integration, weighing architecture, coverage and liability terms. It saved an estimated $25K.',
       ],
       meta: ['Remote'],
     },
@@ -116,9 +124,9 @@ export const EXPERIENCE = {
       lead: 'AI strategy',
       rest: ` for $1M+ enterprise${_}contracts.`,
       body: [
-        'Advised on AI product and client strategy for $1M+ enterprise contracts, presenting business cases to a Fortune 500 IT C-suite.',
-        'Proposed business cases for the enterprise suite now in beta testing, translating emerging AI capability into deployable features.',
-        'Built market-sizing frameworks, UX benchmarks and positioning analyses locating where AI could displace existing workflows.',
+        'Advised on AI product and client strategy for $1M+ enterprise contracts, and presented business cases to the IT C-suite of a Fortune 500 company.',
+        'Proposed business cases for the enterprise suite now in beta testing.',
+        'Did the market sizing, UX benchmarks and positioning analysis to find where AI could replace existing workflows.',
       ],
       meta: ['Remote'],
     },
@@ -130,9 +138,9 @@ export const EXPERIENCE = {
       lead: 'Wrote 6 problem sets',
       rest: ` to test frontier AI${_}models.`,
       body: [
-        'Designed six real-world problem sets used to evaluate frontier AI models, building environments that isolate reasoning failures.',
-        'Benchmarked agent behavior and task completion across environments, turning observed failure patterns into task-design fixes.',
-        'Consolidated engineer feedback into shipped changes to the model training and execution environments used in production.',
+        'Designed six real-world problem sets for testing frontier AI models, each built to isolate where a model’s reasoning breaks.',
+        'Benchmarked how agents behaved and whether they finished tasks, then used the failure patterns to fix the task design.',
+        'Turned engineer feedback into changes that shipped to the model training and execution environments used in production.',
       ],
       meta: ['Remote', 'formerly Widget Factory'],
     },
@@ -147,14 +155,14 @@ export const ON_CAMPUS = {
       role: 'Co-President',
       co: `Cornell Entrepreneurship${_}Club`,
       coHref: 'https://www.cornellec.com/',
-      when: nb('Sep 2025 – now'),
+      when: nb('Sep 2025 – Dec 2026'),
       lead: 'Brought Paul Graham and Scott Nolan',
       rest: ` to${_}campus.`,
       body: [
-        'Run a speaker series bringing Paul Graham, Scott Nolan, Cory Levy and Tony Dang to campus for audiences of 150+ per talk.',
+        'Ran a speaker series that brought Paul Graham, Scott Nolan, Cory Levy and Tony Dang to campus. Each talk drew 150+ people.',
         `Startups to come out of the club have raised $100M+ in the last two${_}years.`,
         `Since Sep${_}2025 the club’s reels have drawn 850,000+ views on Instagram, and its posts 350,000+ impressions on LinkedIn.`,
-        'Scout and evaluate student-led startups across technical verticals, building investment theses and operating strategies for each.',
+        'Scouted student-led startups in technical fields and wrote an investment thesis and operating plan for each.',
       ],
       meta: ['Ithaca, NY'],
     },
@@ -167,14 +175,14 @@ export const ON_CAMPUS = {
       rest: ` for RA${_}Capital.`,
       body: [
         [
-          'Lead the Biotech Market Conditions & Asset Prioritization workstream on CVC’s ',
+          'Lead a workstream on CVC’s project for ',
           { text: `RA${_}Capital`, href: 'https://www.racap.com/' },
-          ' engagement, assessing pharma pipeline fit and M&A targets for a biotech crossover fund.',
+          ', a biotech crossover fund. It covers market conditions and which assets to prioritize, including M&A targets and how they fit pharma pipelines.',
         ],
         [
-          'Built an agent-driven sourcing pipeline for ',
+          'Built a pipeline of AI agents that sources deals for ',
           { text: `G20${_}Ventures`, href: 'https://www.g20vc.com/' },
-          ' and wrote the investment memo on my top pick.',
+          ', and wrote the investment memo on my top pick.',
         ],
       ],
       meta: ['Ithaca, NY'],
@@ -187,8 +195,8 @@ export const ON_CAMPUS = {
       lead: 'A YC-backed community',
       rest: ` of Cornell${_}builders.`,
       body: [
-        'Led technical projects across an AI-native product suite at a YC-backed community, partnering with VCs at $200M+ AUM.',
-        'Engineered experimental systems spanning drone synchronization, ML applications, code optimizers and full-stack platforms.',
+        'Led technical projects on Armada’s AI-native product suite. Armada works with VCs at $200M+ AUM.',
+        'Built experimental projects in drone synchronization, ML apps, code optimizers and full-stack platforms.',
       ],
     },
   ],
@@ -314,8 +322,8 @@ export const PROJECTS = {
       lead: 'A search engine',
       rest: ` for 212 climate${_}startups.`,
       body: [
-        'An investor sourcing tool covering 212 indexed climate-tech startups across 12 verticals. It ranks candidates with multi-factor scoring across founder backgrounds, patent data and market signals.',
-        'Search blends BERT embeddings (FAISS) with BM25 keyword ranking through reciprocal rank fusion, expands queries with synonyms, and is measured with NDCG@10.',
+        'It’s a sourcing tool for investors that covers 212 climate-tech startups in 12 verticals. It ranks them on founder backgrounds, patent data and market signals.',
+        'Each search runs two ways: by meaning, with BERT embeddings in FAISS, and by keyword, with BM25. Reciprocal rank fusion merges the two result lists. Queries are expanded with synonyms, and ranking quality is measured with NDCG@10.',
       ],
       meta: [
         'Python',
@@ -395,7 +403,7 @@ export const SKILLS = {
       lead: 'Financial modeling',
       rest: `, Excel, Bloomberg, SQL,${_}Python.`,
       body: [
-        `Tools: ${list('Excel', 'PowerPoint', 'Bloomberg', 'SQL', 'Python', 'FastAPI', 'React/TypeScript', 'Cloudflare', 'Claude Code', 'Multi\u2011Agent Orchestration', 'Salesforce')}`,
+        `Tools: ${list('Excel', 'PowerPoint', 'Bloomberg', 'SQL', 'Python', 'FastAPI', 'React/TypeScript', 'Cloudflare', 'Claude Code', 'Multi-Agent Orchestration', 'Salesforce')}`,
         `Methods: ${list('financial modeling', 'market sizing', 'competitive analysis', 'unit economics')}`,
         `Coursework: ${list('Spreadsheet Modeling', 'Linear Algebra', 'Math Foundations of CS', 'Computational Mathematics', 'Finance', 'Financial Accounting', 'Statistics', 'Business Management', 'Management Communication')}`,
       ],
@@ -424,6 +432,6 @@ export const CONTACT_LINKS = [
 ];
 
 export const FOOTER = {
-  open: `Looking for a Summer${_}2027 internship in New${_}York or San${_}Francisco. Email is the fastest way to reach${_}me.`,
-  updated: { label: 'Last updated', date: 'Oct 2026', datetime: '2026-10' },
+  open: `Email is the fastest way to reach${_}me.`,
+  updated: { label: 'Last updated', date: 'Dec 2026', datetime: '2026-12' },
 };

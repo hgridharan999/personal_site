@@ -58,6 +58,12 @@ describe('homepage content: wording', () => {
     expect(offenders).toEqual([]);
   });
 
+  it('uses no resume-generator verbs in any visible string', () => {
+    const banned = /\b(Architected|Spearheaded|Engineered|Leveraged|Consolidated)\b/i;
+    const offenders = allStrings.filter(({ value }) => banned.test(value));
+    expect(offenders).toEqual([]);
+  });
+
   it('does not use Stealth Startup, the retired name for Midian Partners', () => {
     const offenders = allStrings.filter(({ value }) => /stealth/i.test(value));
     expect(offenders).toEqual([]);
@@ -159,6 +165,52 @@ describe('homepage content: research and projects', () => {
     expect(content.ANNOUNCEMENT.href).toBe(`${RESEARCH_URL}/kalshi-texas-governor`);
     expect(content.ANNOUNCEMENT.storageKey).toBe('hg:announce:research-2026-12');
     expect(content.ANNOUNCEMENT.text).not.toMatch(/[\u2014\u00B7]/);
+  });
+});
+
+describe('homepage content: Etched and end dates', () => {
+  const plain = (text) => text.replaceAll('\u00A0', ' ');
+
+  it('lists Etched first in Experience, as a plain Jan 2027 – Jul 2027 line in San Jose', () => {
+    const etched = content.EXPERIENCE.rows[0];
+    expect(etched.co).toMatch(/Etched/);
+    expect(etched.coHref).toBe('https://www.etched.com/');
+    expect(etched.role).toBe('Acceleration team intern');
+    expect(plain(etched.when)).toBe('Jan 2027 – Jul 2027');
+    expect(etched.meta).toContain('San Jose, CA');
+    expect(etched.body).toBeUndefined();
+  });
+
+  it('ends Loadstone and the Entrepreneurship Club in Dec 2026', () => {
+    const loadstone = content.EXPERIENCE.rows.find((row) => row.coHref === 'https://loadstonelabs.com/');
+    const cec = content.ON_CAMPUS.rows.find((row) => row.coHref === 'https://www.cornellec.com/');
+    expect(plain(loadstone.when)).toBe('Feb 2026 – Dec 2026');
+    expect(plain(cec.when)).toBe('Sep 2025 – Dec 2026');
+    const copy = JSON.stringify([loadstone.body, cec.body]);
+    expect(copy).not.toMatch(/"(Run|Lead|Scout)\b/);
+  });
+
+  it('drops the summer 2027 internship ask everywhere', () => {
+    const offenders = allStrings.filter(({ value }) => /Summer\s+2027|S27|internships? in/i.test(plain(value)));
+    expect(offenders).toEqual([]);
+    expect(plain(content.HEADER.seek.intro + content.HEADER.seek.rest)).toMatch(/Etched/);
+    expect(JSON.stringify(content.HEADER.seek)).not.toMatch(/Loadstone/);
+  });
+
+  it('says the Etched news in the header as one plain sentence, with the date glued together', () => {
+    // the whole sentence sits in the intro: a differently coloured tail read as a link
+    expect(content.HEADER.seek.rest).toBe('');
+    const seek = content.HEADER.seek.intro + content.HEADER.seek.rest;
+    expect(seek).not.toMatch(/[@\u00B7]/);
+    expect(seek).toMatch(/^[A-Z].*\.$/);
+    expect(seek).toContain('January\u00A02027');
+  });
+
+  it('names the Acceleration team once on the first screen: in the Etched row, not the header too', () => {
+    const etched = content.EXPERIENCE.rows[0];
+    const firstScreen = [content.HEADER.seek.intro, content.HEADER.seek.rest, etched.role, etched.lead ?? '', etched.rest ?? ''];
+    const mentions = firstScreen.join(' ').replaceAll('\u00A0', ' ').match(/Acceleration team/g) ?? [];
+    expect(mentions).toHaveLength(1);
   });
 });
 
@@ -291,8 +343,8 @@ describe('homepage content: footer', () => {
 
   it('has the footer wording the ending renders', () => {
     const { open, updated, motion } = content.FOOTER;
-    expect(open).toMatch(/Summer.2027 internship in New.York or San.Francisco/);
-    expect(updated).toEqual({ label: 'Last updated', date: 'Oct 2026', datetime: '2026-10' });
+    expect(open.replaceAll('\u00A0', ' ')).toBe('Email is the fastest way to reach me.');
+    expect(updated).toEqual({ label: 'Last updated', date: 'Dec 2026', datetime: '2026-12' });
     expect(motion).toBeUndefined(); // no pause toggle any more
   });
 });
@@ -365,3 +417,29 @@ describe('homepage content: next climb', () => {
   });
 });
 
+describe('homepage content: plain text rules', () => {
+  const all = JSON.stringify(content);
+
+  it('has no non-breaking hyphens, which the site font lacks', () => {
+    expect(all).not.toContain('\u2011');
+    expect(readFileSync(fileURLToPath(new URL('./content.js', import.meta.url)), 'utf8')).not.toMatch(/\u2011|\\u2011/);
+  });
+
+  it('keeps the original strength of the EXL, Midian and Loadstone claims', () => {
+    expect(all).toContain('made executive-ready PowerPoint decks for global, cross-functional teams');
+    expect(all).toContain('Led the build-vs-buy review of a core data integration');
+    expect(all).toContain('Won venture backing and grants from ');
+    expect(all).toContain(' by sizing the market and building the unit-economics model.');
+    expect(all).toContain('Loadstone is a data platform for water rights in the Western U.S.');
+    expect(all).toContain('It’s a sourcing tool for investors that covers');
+  });
+});
+
+describe('mountain plate offset', () => {
+  const css = readFileSync(fileURLToPath(new URL('./home.css', import.meta.url)), 'utf8');
+
+  it('sits at -10px by default and only rises to -36px while the announcement shows', () => {
+    expect(css).toMatch(/\.hm \.plate \{ position: absolute; top: -10px;/);
+    expect(css).toMatch(/\.hm:has\(\.ann\) \.plate \{ top: -36px;/);
+  });
+});

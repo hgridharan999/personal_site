@@ -4,6 +4,7 @@ import { NBSP } from '../home/content';
 import SiteShell from './SiteShell';
 import { formatLongDate } from './format';
 import { httpUrl, readNotes } from './notes';
+import { useNoindex } from './useNoindex';
 import './notes.css';
 
 // Nothing here comes from src/private: the fetch is written out below so the public bundle
@@ -68,6 +69,8 @@ function statusLine(status, count) {
 
 /** Short public takes, one a night, published from the private nightly page. Newest first. */
 export default function NotesPage() {
+  // No notes are published yet and nothing links here, so keep it out of search results.
+  useNoindex(true);
   const { status, notes, retry } = useNotes();
   const statusRef = useRef(null);
   const line = statusLine(status, notes.length);

@@ -61,6 +61,11 @@
       "statusCode": 301
     },
     {
+      "source": "/og-image.png",
+      "destination": "/og-image-v2.png",
+      "statusCode": 301
+    },
+    {
       "source": "/resume.pdf",
       "destination": "/Hari_Gridharan_Resume.pdf",
       "statusCode": 301
@@ -73,6 +78,19 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
     {
       "source": "/fonts/(.*)",
       "headers": [

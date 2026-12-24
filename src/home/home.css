@@ -92,6 +92,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
 .hm .aff { grid-area: aff; margin-top: 12px; color: var(--soft); }
 .hm .aff-a { display: block; }
 .hm .aff-sep { display: none; }
+.hm .aff-c { display: block; }
 .hm .seek { grid-area: seek; margin-top: 8px; color: var(--tan); font-weight: 500; text-wrap: pretty; }
 .hm .seek-intro { color: var(--cream); font-weight: 400; }
 /* the contact icons: quiet grey, blue on hover and focus, a word label under each on hover and focus.
@@ -154,6 +155,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
   grid-template-areas: "ttl when" "line line";
   column-gap: 16px; align-items: baseline; padding: 9px 0;
 }
+.hm .row--plain { grid-template-areas: "ttl when" "line line" "meta meta"; }
 .hm .ttl { grid-area: ttl; font: 500 15px/1.55 var(--sans); color: var(--cream); text-wrap: balance; }
 .hm .ttl .role { font-weight: 400; }
 .hm a.org {
@@ -206,7 +208,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
                 linear-gradient(CanvasText, CanvasText) center / 1.5px 100% no-repeat;
   }
 }
-.hm .note { margin: 6px 0 0; font-size: 13px; color: var(--soft); }
+.hm .note { margin: 6px 0 0; font-size: 13px; color: var(--soft); text-wrap: pretty; }
 .hm .also { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--soft); text-wrap: pretty; }
 .hm .xp .body {
   margin: -2px 0 12px; padding: 2px 0 2px 14px;
@@ -216,6 +218,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
 .hm .xp .body p + p { margin-top: 6px; }
 .hm .xp .meta { font: 400 13px/1.6 var(--sans); color: var(--muted); }
 .hm .xp .meta a { color: var(--cream); }
+.hm .row--plain .meta { grid-area: meta; margin-top: 1px; font: 400 13px/1.6 var(--sans); color: var(--muted); }
 
 /* ---------- Writing: a quiet sub-label, then essays with the date on the right ---------- */
 .hm .kicker { margin-top: 10px; font: 500 13px/1.5 var(--sans); color: var(--muted); }
@@ -232,7 +235,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 0; padding: 7px 0; text-decoration: none;
 }
-.hm .rl .lab { font-weight: 500; color: var(--cream); }
+.hm .rl .lab { font-weight: 500; color: var(--cream); text-wrap: pretty; }
 .hm .rl .val {
   text-align: right; overflow-wrap: anywhere; color: var(--muted);
   font: 400 13px/1.5 var(--sans);
@@ -242,7 +245,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
 /* ---------- Phones: the date moves under the title so titles stop wrapping ---------- */
 @media (max-width: 599px) {
   .hm .xp-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ttl" "when"; }
-  .hm .row--plain { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ttl" "when" "line"; }
+  .hm .row--plain { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ttl" "when" "line" "meta"; }
   .hm .xp .when, .hm .row--plain .when { text-align: left; margin-top: 1px; }
   .hm .xp-mark { width: 12px; height: 12px; }
 }
@@ -255,6 +258,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
   .hm .scene--strip { display: none; }
   .hm .scene--peak { display: block; }
   .hm .plate { position: absolute; top: -10px; right: var(--gutter); width: 40%; margin: 0; padding: 0; }
+  .hm:has(.ann) .plate { top: -36px; } /* the announcement bar pushes the header down, so the peak can sit higher */
   .hm .plate::after {
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 38%, var(--bg) 80%),
                 linear-gradient(to right, var(--bg) 0%, rgba(255, 255, 255, 0) 35%);
@@ -267,6 +271,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
   .hm .aff { margin-top: 8px; align-self: start; text-wrap: balance; }
   .hm .aff-a { display: inline; }
   .hm .aff-sep { display: inline; }
+  .hm .aff-c { display: inline; }
   .hm .seek { margin-top: 6px; } /* one line beside the column */
   .hm .act { margin-top: 10px; }
   .hm .loc { display: inline-block; margin: 0 0 0 0.7em; }

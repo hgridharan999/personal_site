@@ -196,8 +196,8 @@ describe('index.html head', () => {
   });
 
   it('points og:image and twitter:image at an absolute URL', () => {
-    expect(html).toMatch(/<meta property="og:image" content="https:\/\/www\.harigridharan\.com\/og-image\.png" ?\/?>/);
-    expect(html).toMatch(/<meta name="twitter:image" content="https:\/\/www\.harigridharan\.com\/og-image\.png" ?\/?>/);
+    expect(html).toMatch(/<meta property="og:image" content="https:\/\/www\.harigridharan\.com\/og-image-v2\.png" ?\/?>/);
+    expect(html).toMatch(/<meta name="twitter:image" content="https:\/\/www\.harigridharan\.com\/og-image-v2\.png" ?\/?>/);
     expect(html).toContain('<meta property="og:image:width" content="1200"');
     expect(html).toContain('<meta property="og:image:height" content="630"');
     expect(html).toContain('<meta property="og:image:alt"');

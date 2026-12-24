@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   EMPTY_FORM, EXAMPLES, VERTICALS, activeCount, announcement, cleanYear, errorText, formatFunding,
-  formatScore, humanize, metaParts, sameFilters, toParams, topVerticals,
+  humanize, metaParts, sameFilters, toParams, topVerticals,
 } from './search';
 
 describe('toParams', () => {
@@ -71,14 +71,6 @@ describe('formatFunding', () => {
   });
 });
 
-describe('formatScore', () => {
-  it('rounds to a percent and tolerates a missing score', () => {
-    expect(formatScore(0.923)).toBe('92%');
-    expect(formatScore(1)).toBe('100%');
-    expect(formatScore(undefined)).toBe('');
-  });
-});
-
 describe('metaParts', () => {
   it('lists vertical, headquarters, founding year and funding in order', () => {
     expect(metaParts({
@@ -138,7 +130,7 @@ describe('announcement', () => {
     expect(announcement({ ...base, query: '' })).toBe('');
     expect(announcement({ ...base, loading: true, error: 'x' })).toBe('Searching the index');
     expect(announcement({ ...base, error: 'Failed to fetch' })).toMatch(/^Search failed\. Couldn.t reach/);
-    expect(announcement({ ...base, count: 0 })).toBe('No startups matched "solar".');
+    expect(announcement({ ...base, count: 0 })).toBe('No startups matched “solar”.');
     expect(announcement({ ...base, count: 1 })).toBe('1 startup found');
     expect(announcement(base)).toBe('3 startups found');
   });
