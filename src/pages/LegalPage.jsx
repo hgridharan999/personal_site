@@ -36,7 +36,7 @@ const sections = [
   {
     id: 'contact',
     title: 'Contact',
-    body: [`For privacy questions, deletion requests or anything else about this page, email me at ${EMAIL}.`],
+    body: [['For privacy questions, deletion requests or anything else about this page, email me at ', { text: EMAIL, href: `mailto:${EMAIL}` }, '.']],
   },
 ];
 
@@ -51,8 +51,12 @@ export default function LegalPage() {
         <section key={id} aria-labelledby={id}>
           <h2 className="head" id={id}>{title}</h2>
           <div className="sp-text">
-            {body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+            {body.map((paragraph, i) => (
+              <p key={i}>
+                {[paragraph].flat().map((part, j) =>
+                  typeof part === 'string' ? part : <a key={j} href={part.href}>{part.text}</a>,
+                )}
+              </p>
             ))}
           </div>
         </section>

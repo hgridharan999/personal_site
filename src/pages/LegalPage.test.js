@@ -30,6 +30,11 @@ describe('the legal page copy', () => {
     expect(copy).toMatch(/local storage/);
   });
 
+  it('makes the contact email a mailto link, not plain text', () => {
+    expect(source).toContain('href: `mailto:${EMAIL}`');
+    expect(source).toMatch(/<a key=\{j\} href=\{part\.href\}>/);
+  });
+
   it('drops the boilerplate intro', () => {
     expect(copy).not.toMatch(/intended to be clear, practical/i);
   });

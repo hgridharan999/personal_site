@@ -40,8 +40,9 @@ export const HEADER = {
     major: `Applied Economics, AI${_}minor`,
   },
   seek: {
-    intro: 'Joining Etched',
-    rest: ` as an intern in January${_}2027.`,
+    // one plain sentence in one colour: a blue tail read as a link
+    intro: `Joining Etched as an intern in January${_}2027.`,
+    rest: '',
   },
   actions: {
     resume: { label: 'Resume', href: RESUME_HREF, icon: 'file', sr: A11Y.pdf },
@@ -74,10 +75,10 @@ export const EXPERIENCE = {
       coHref: 'https://loadstonelabs.com/',
       when: nb('Feb 2026 – Dec 2026'),
       lead: 'Venture-backed',
-      rest: ` water-rights data${_}platform.`,
+      rest: ` water‑rights data${_}platform.`,
       body: [
         'A data platform for water rights in the Western U.S. It brings the rights workflow, basin intelligence and transactions into one place.',
-        'Built the pipeline that pulls 132,000+ live water-rights records a day from 44 Colorado counties into one schema.',
+        'Built the pipeline that pulled 132,000+ live water‑rights records a day from 44 Colorado counties into one schema.',
         [
           'Sized the market and built the unit-economics model that helped win venture backing and grants from ',
           { text: 'AWS', href: 'https://aws.amazon.com/' },

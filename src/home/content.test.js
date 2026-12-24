@@ -198,6 +198,8 @@ describe('homepage content: Etched and end dates', () => {
   });
 
   it('says the Etched news in the header as one plain sentence, with the date glued together', () => {
+    // the whole sentence sits in the intro: a differently coloured tail read as a link
+    expect(content.HEADER.seek.rest).toBe('');
     const seek = content.HEADER.seek.intro + content.HEADER.seek.rest;
     expect(seek).not.toMatch(/[@\u00B7]/);
     expect(seek).toMatch(/^[A-Z].*\.$/);

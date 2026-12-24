@@ -92,6 +92,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
 .hm .aff { grid-area: aff; margin-top: 12px; color: var(--soft); }
 .hm .aff-a { display: block; }
 .hm .aff-sep { display: none; }
+.hm .aff-c { display: block; }
 .hm .seek { grid-area: seek; margin-top: 8px; color: var(--tan); font-weight: 500; text-wrap: pretty; }
 .hm .seek-intro { color: var(--cream); font-weight: 400; }
 /* the contact icons: quiet grey, blue on hover and focus, a word label under each on hover and focus.
@@ -269,6 +270,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
   .hm .aff { margin-top: 8px; align-self: start; text-wrap: balance; }
   .hm .aff-a { display: inline; }
   .hm .aff-sep { display: inline; }
+  .hm .aff-c { display: inline; }
   .hm .seek { margin-top: 6px; } /* one line beside the column */
   .hm .act { margin-top: 10px; }
   .hm .loc { display: inline-block; margin: 0 0 0 0.7em; }
