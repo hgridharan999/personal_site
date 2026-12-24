@@ -3,11 +3,13 @@ import { useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 
 import { getPostBySlug } from '../blog/index.js';
+import { HIDDEN_POST_SLUGS } from '../blog/hidden.js';
 import { NBSP, WRITING } from '../home/content';
 import { SmartLink } from '../home/rows';
 import { EssayRow } from '../home/WritingSection';
 import SiteShell from './SiteShell';
 import { formatLongDate } from './format';
+import { useNoindex } from './useNoindex';
 import { FIGURES } from './figures/index.js';
 import { resolveFigure } from './figures/resolveFigure.js';
 import './writing.css';
@@ -59,7 +61,11 @@ export default function PostPage() {
     return () => { live = false; };
   }, [slug]);
 
-  if (loaded.slug !== slug) {
+  // Hidden essays stay reachable by link but out of search results; so does a mistyped address.
+  const loading = loaded.slug !== slug;
+  useNoindex(HIDDEN_POST_SLUGS.includes(slug) || (!loading && !loaded.post));
+
+  if (loading) {
     return <SiteShell docTitle="Writing" pitch={false}><p className="sp-status" role="status">Loading…</p></SiteShell>;
   }
   if (!loaded.post) {
