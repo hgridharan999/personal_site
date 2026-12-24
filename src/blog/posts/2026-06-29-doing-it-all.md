@@ -7,9 +7,9 @@ description: "A reflection on momentum, overcommitment, and the cost of staying 
 
 I've been trying to do a lot this summer.
 
-Professionally, I'm doing **two internships** at once: operations at a mortgage startup and consulting at a Fortune 1000 firm. I'm also working on my startup, plugging [loadstonelabs.com](https://loadstonelabs.com) whenever I can.
+Professionally, I'm doing two internships at once: operations at a mortgage startup and consulting at a Fortune 1000 firm. I'm also working on my startup, plugging [loadstonelabs.com](https://loadstonelabs.com) whenever I can.
 
-Physically, I'm continuing to lean bulk, currently at **185 bench / 155 bw**, while hiking 14ers in my free time.
+Physically, I'm continuing to lean bulk, currently at 185 bench / 155 bw, while hiking 14ers in my free time.
 
 I'm also trying to enjoy the last summer being a kid, and connecting with people I haven't seen in a year, while also not destroying my sleep schedule.
 
@@ -19,7 +19,7 @@ Today's been the first day in a couple of months that I've actually sat down and
 
 Clearly, I've been stretching myself too thin. I myself know that.
 
-But at the same time, it has forced me to constantly be in action, not sitting in inaction. That has removed the biggest barrier for me: **overthinking**.
+But at the same time, it has forced me to constantly be in action, not sitting in inaction. That has removed the biggest barrier for me: overthinking.
 
 I have made more progress with this startup in the last month than I did with any previous ventures in the last year. I've learned way too much about mortgage and loan officers and PPE engines. I'm in the greatest shape of my life. So by all standards, it's worked out pretty well.
 
