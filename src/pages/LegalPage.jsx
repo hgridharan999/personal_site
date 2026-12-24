@@ -1,40 +1,42 @@
 import SiteShell from '../site/SiteShell';
+import { HEADER } from '../home/content';
 
-const INTRO = 'This notice is intended to be clear, practical, and aligned with common privacy expectations for a personal website.';
+// The address shown in the header and footer, so this page can't drift from them.
+const EMAIL = HEADER.actions.email.href.replace(/^mailto:/, '');
+
+const INTRO = 'This is my personal site, and I run it myself. Here is what it collects and what it doesn’t.';
 
 const sections = [
   {
     id: 'privacy',
     title: 'Privacy policy',
     body: [
-      'This website is operated by Hari Gridharan. We collect only the information needed to operate the site and respond to direct contact. We do not sell or rent your personal data.',
-      'We may store limited operational data such as request logs, error information, and basic usage metadata to maintain security and reliability. This information is kept only as long as necessary for those purposes.',
-      'If you contact us through the site, the information you provide may be used to respond to your message. You may request that we delete your correspondence at any time.',
+      'The site collects only what it needs to work. I don’t sell or rent anything about you.',
+      'Vercel, which hosts the site, keeps standard request and error logs for security and reliability, and only for as long as those need.',
+      'If you email me, I use what you send only to reply, and I’ll delete your emails if you ask.',
     ],
   },
   {
     id: 'cookies',
     title: 'Cookies and tracking',
     body: [
-      'This site sets no cookies and uses no advertising or behavioral tracking. It uses Vercel Web Analytics to count page views, which works without cookies and does not identify you.',
-      'The climate startup search keeps a random id for the current tab in your browser’s session storage, so it can count which results get clicked. It is not linked to you and is gone when you close the tab.',
-      'If you dismiss the announcement at the top of the homepage, your browser’s local storage keeps one small flag saying so, so the line stays hidden next time. It stays on your device, is not linked to you, and you can clear it any time in your browser.',
+      'The public pages set no cookies, and there is no advertising or tracking across sites. I use Vercel Web Analytics to count page views. It works without cookies and doesn’t identify you.',
+      'The climate startup search sends what you type to its search server to get results. It also keeps a random id for the current tab in your browser’s session storage, so it can count which results get clicked. The id isn’t linked to you, and it’s gone when you close the tab.',
+      'If you dismiss the announcement at the top of the homepage, your browser’s local storage keeps one small flag so the line stays hidden next time. The flag stays on your device, and you can clear it any time in your browser.',
     ],
   },
   {
     id: 'terms',
     title: 'Terms of use',
     body: [
-      'By using this website, you agree to use it lawfully and respectfully. You may not attempt to interfere with the site or scrape it in a harmful way.',
-      'All content on this website is provided for informational and personal portfolio purposes. If you reuse any content, please attribute it appropriately.',
+      'Please use the site lawfully, and don’t try to break it or scrape it in a way that does harm.',
+      'Everything here is for information only. If you reuse something, please credit me.',
     ],
   },
   {
     id: 'contact',
     title: 'Contact',
-    body: [
-      'For privacy questions, deletion requests, or other legal inquiries, please contact Hari directly through the site contact channels or by reaching out through the public profiles linked on the site.',
-    ],
+    body: [`For privacy questions, deletion requests or anything else about this page, email me at ${EMAIL}.`],
   },
 ];
 

@@ -58,6 +58,12 @@ describe('homepage content: wording', () => {
     expect(offenders).toEqual([]);
   });
 
+  it('uses no resume-generator verbs in any visible string', () => {
+    const banned = /\b(Architected|Spearheaded|Engineered|Leveraged|Consolidated)\b/i;
+    const offenders = allStrings.filter(({ value }) => banned.test(value));
+    expect(offenders).toEqual([]);
+  });
+
   it('does not use Stealth Startup, the retired name for Midian Partners', () => {
     const offenders = allStrings.filter(({ value }) => /stealth/i.test(value));
     expect(offenders).toEqual([]);
@@ -189,6 +195,20 @@ describe('homepage content: Etched and end dates', () => {
     expect(offenders).toEqual([]);
     expect(plain(content.HEADER.seek.intro + content.HEADER.seek.rest)).toMatch(/Etched/);
     expect(JSON.stringify(content.HEADER.seek)).not.toMatch(/Loadstone/);
+  });
+
+  it('says the Etched news in the header as one plain sentence, with the date glued together', () => {
+    const seek = content.HEADER.seek.intro + content.HEADER.seek.rest;
+    expect(seek).not.toMatch(/[@\u00B7]/);
+    expect(seek).toMatch(/^[A-Z].*\.$/);
+    expect(seek).toContain('January\u00A02027');
+  });
+
+  it('names the Acceleration team once on the first screen: in the Etched row, not the header too', () => {
+    const etched = content.EXPERIENCE.rows[0];
+    const firstScreen = [content.HEADER.seek.intro, content.HEADER.seek.rest, etched.role, etched.lead ?? '', etched.rest ?? ''];
+    const mentions = firstScreen.join(' ').replaceAll('\u00A0', ' ').match(/Acceleration team/g) ?? [];
+    expect(mentions).toHaveLength(1);
   });
 });
 

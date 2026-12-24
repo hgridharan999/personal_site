@@ -41,7 +41,8 @@ function Photos({ hike, photo, onPhoto }) {
 }
 
 /**
- * The selected hike: photo and thumbnails, then title, stats, review and highlights. It takes a ref
+ * The selected hike: photo and thumbnails, then title, stats and review. The highlights in the data
+ * are left out here: as a "·" strip they only repeated the review. It takes a ref
  * so the page can scroll it into view on a phone, where it sits above the list. The polite line
  * below tells a screen reader what a click on a row or pin changed, since the change is elsewhere.
  */
@@ -62,7 +63,6 @@ const HikeDetail = forwardRef(function HikeDetail({ hike, index, total, photo, o
         </dl>
       )}
       {hike.review && <p className="sp-text">{hike.review}</p>}
-      {hike.highlights?.length > 0 && <p className="sp-hike-hl">{hike.highlights.join(' · ')}</p>}
     </article>
   );
 });
