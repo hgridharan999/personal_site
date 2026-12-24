@@ -175,7 +175,7 @@ describe('homepage content: Etched and end dates', () => {
     const etched = content.EXPERIENCE.rows[0];
     expect(etched.co).toMatch(/Etched/);
     expect(etched.coHref).toBe('https://www.etched.com/');
-    expect(etched.role).toBe('Intern, Acceleration team');
+    expect(etched.role).toBe('Acceleration team intern');
     expect(plain(etched.when)).toBe('Jan 2027 – Jul 2027');
     expect(etched.meta).toContain('San Jose, CA');
     expect(etched.body).toBeUndefined();
@@ -417,3 +417,29 @@ describe('homepage content: next climb', () => {
   });
 });
 
+describe('homepage content: plain text rules', () => {
+  const all = JSON.stringify(content);
+
+  it('has no non-breaking hyphens, which the site font lacks', () => {
+    expect(all).not.toContain('\u2011');
+    expect(readFileSync(fileURLToPath(new URL('./content.js', import.meta.url)), 'utf8')).not.toMatch(/\u2011|\\u2011/);
+  });
+
+  it('keeps the original strength of the EXL, Midian and Loadstone claims', () => {
+    expect(all).toContain('made executive-ready PowerPoint decks for global, cross-functional teams');
+    expect(all).toContain('Led the build-vs-buy review of a core data integration');
+    expect(all).toContain('Won venture backing and grants from ');
+    expect(all).toContain(' by sizing the market and building the unit-economics model.');
+    expect(all).toContain('Loadstone is a data platform for water rights in the Western U.S.');
+    expect(all).toContain('It’s a sourcing tool for investors that covers');
+  });
+});
+
+describe('mountain plate offset', () => {
+  const css = readFileSync(fileURLToPath(new URL('./home.css', import.meta.url)), 'utf8');
+
+  it('sits at -10px by default and only rises to -36px while the announcement shows', () => {
+    expect(css).toMatch(/\.hm \.plate \{ position: absolute; top: -10px;/);
+    expect(css).toMatch(/\.hm:has\(\.ann\) \.plate \{ top: -36px;/);
+  });
+});

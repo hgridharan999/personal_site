@@ -108,7 +108,7 @@ const BOXES = { ca: CA_BOX, wa: WA_BOX, co: CO_BOX };
 const NAMES = { ca: 'California', wa: 'Washington', co: 'Colorado' };
 // all three names share one baseline, above the tallest box (Washington's)
 const LABEL_Y = 28;
-const MIN_PIN_GAP = 62;
+export const MIN_PIN_GAP = 62;
 
 // Washington first (its box overlaps California's longitude), then everything west of -114 is California.
 function stateOf(lat, lng) {

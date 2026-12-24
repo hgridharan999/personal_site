@@ -82,7 +82,7 @@ export const HIKES_BY_STATE = [
         photos: ['/hikes/lostlake-1.jpg', '/hikes/lostlake-2.jpg', '/hikes/lostlake-3.jpg', '/hikes/lostlake-4.jpg'],
         review: 'First truly winter hike. Winds over 50 mph with zero visibility when we arrived. Thankfully it cleared. Got a bit lost, climbed an extra mountain for cell service. Ended at a beautiful frozen lake where my boot got completely soaked with ice cold water. Played some football at the top.',
         highlights: ['50mph winds', 'Frozen lake', 'Winter conditions'] },
-      { name: 'Chief Mountain', location: 'Mestaa’ėhehe Pass, Colorado', date: 'July 2026', elevation: '11,709 ft', distance: '3.0 mi', difficulty: 'Easy',
+      { name: 'Chief Mountain', location: 'Mestaa’ehehe Pass, Colorado', date: 'July 2026', elevation: '11,709 ft', distance: '3.0 mi', difficulty: 'Easy',
         coords: [39.6725, -105.6106],
         photos: ['/hikes/chief-1.jpg', '/hikes/chief-2.jpg'],
         review: 'Very short thirteener. Great views for how short it was. Nearly got the car stuck in the parking off the side of the road.',

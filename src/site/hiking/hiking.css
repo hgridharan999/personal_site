@@ -42,16 +42,16 @@
 /* ---------- Map ---------- */
 .sp .sp-map-box { container-type: inline-size; }
 .sp .sp-map { display: block; width: 100%; height: auto; }
-.sp .sp-map-box .sp-status { margin-top: 8px; }
 .sp .sp-state-shape {
   fill: #F5F5F3; stroke: rgba(26, 26, 24, 0.55); stroke-width: 1.25px; stroke-linejoin: round; vector-effect: non-scaling-stroke;
 }
 .sp .sp-map-label { fill: var(--muted); font: 500 var(--lab, 26px) var(--sans); letter-spacing: 0; }
 .sp .sp-pin { cursor: pointer; outline: none; }
 .sp .sp-map .sp-pin:focus-visible { outline: none; }
+.sp .sp-hits { cursor: pointer; }
 .sp .sp-pin-hit { fill: transparent; stroke: none; }
 .sp .sp-pin-dot { fill: #fff; stroke: var(--muted); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-.sp .sp-pin-ring { fill: none; stroke: var(--tan); stroke-width: 2px; vector-effect: non-scaling-stroke; opacity: 0; }
+.sp .sp-pin-ring { fill: none; stroke: var(--tan); stroke-width: 2px; vector-effect: non-scaling-stroke; opacity: 0; pointer-events: none; }
 .sp .sp-pin text { fill: var(--cream); font: 600 24px var(--sans); letter-spacing: 0; pointer-events: none; user-select: none; }
 .sp .sp-pin:focus-visible .sp-pin-ring { opacity: 1; }
 .sp .sp-pin:focus-visible .sp-pin-dot { stroke: var(--tan); }

@@ -257,7 +257,8 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
   .hm header.wrap { position: relative; }
   .hm .scene--strip { display: none; }
   .hm .scene--peak { display: block; }
-  .hm .plate { position: absolute; top: -36px; right: var(--gutter); width: 40%; margin: 0; padding: 0; }
+  .hm .plate { position: absolute; top: -10px; right: var(--gutter); width: 40%; margin: 0; padding: 0; }
+  .hm:has(.ann) .plate { top: -36px; } /* the announcement bar pushes the header down, so the peak can sit higher */
   .hm .plate::after {
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 38%, var(--bg) 80%),
                 linear-gradient(to right, var(--bg) 0%, rgba(255, 255, 255, 0) 35%);

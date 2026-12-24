@@ -65,11 +65,9 @@
 /* ---------- Results: the homepage ledger row with a third line for the facts ---------- */
 .sp .sp-results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .sp .sp-results { margin-top: 6px; }
-.sp .row.sp-result { grid-template-areas: "ttl when" "line line" "meta meta"; padding: 12px 0; }
+/* no date column: the title spans the whole row */
+.sp .row.sp-result { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ttl" "line" "meta"; padding: 12px 0; }
 .sp .sp-result-meta { grid-area: meta; margin-top: 4px; font: 400 13px/1.5 var(--sans); color: var(--muted); }
-@media (max-width: 599px) {
-  .sp .row.sp-result { grid-template-areas: "ttl" "when" "line" "meta"; }
-}
 
 /* ---------- Stats ---------- */
 .sp .sp-total { font: 500 15px/1.5 var(--sans); color: var(--cream); font-variant-numeric: tabular-nums; }

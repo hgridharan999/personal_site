@@ -63,7 +63,7 @@ export const EXPERIENCE = {
   title: 'Experience',
   rows: [
     {
-      role: 'Intern, Acceleration team',
+      role: 'Acceleration team intern',
       co: 'Etched',
       coHref: 'https://www.etched.com/',
       when: nb('Jan 2027 – Jul 2027'),
@@ -75,16 +75,16 @@ export const EXPERIENCE = {
       coHref: 'https://loadstonelabs.com/',
       when: nb('Feb 2026 – Dec 2026'),
       lead: 'Venture-backed',
-      rest: ` water‑rights data${_}platform.`,
+      rest: ` water-rights data${_}platform.`,
       body: [
-        'A data platform for water rights in the Western U.S. It brings the rights workflow, basin intelligence and transactions into one place.',
-        'Built the pipeline that pulled 132,000+ live water‑rights records a day from 44 Colorado counties into one schema.',
+        'Loadstone is a data platform for water rights in the Western U.S. It brings the rights workflow, basin intelligence and transaction infrastructure into one place.',
+        'Built the pipeline that pulled 132,000+ live water-rights records a day from 44 Colorado counties into one schema.',
         [
-          'Sized the market and built the unit-economics model that helped win venture backing and grants from ',
+          'Won venture backing and grants from ',
           { text: 'AWS', href: 'https://aws.amazon.com/' },
           ' and ',
           { text: `LvlUp${_}Ventures`, href: 'https://www.lvlup.vc/' },
-          '.',
+          ' by sizing the market and building the unit-economics model.',
         ],
       ],
       meta: ['Ithaca, NY'],
@@ -99,7 +99,7 @@ export const EXPERIENCE = {
       body: [
         'Tracked scope, deliverables and renewal terms on an eight-figure book of Fortune 100 client contracts.',
         'Built a CRM tool that replaced tracking contracts by hand, so the whole client services team could see each account’s status in one place.',
-        'Handled client and contract data in Salesforce, and made the PowerPoint decks that went to executives and global teams.',
+        'Handled client and contract data in Salesforce, and made executive-ready PowerPoint decks for global, cross-functional teams.',
       ],
       meta: ['New York, NY', 'Hybrid'],
     },
@@ -112,7 +112,7 @@ export const EXPERIENCE = {
       body: [
         'Grew an early-stage mortgage fintech’s lender network from 6 to 25+ partners in under five weeks. Revenue rose 310% in that time.',
         'Compared 14 agreements side by side to push back on an above-market recapture clause in talks with partner executives.',
-        'Ran the build-vs-buy call on a core data integration, weighing architecture, coverage and liability terms. The choice saved an estimated $25K.',
+        'Led the build-vs-buy review of a core data integration, weighing architecture, coverage and liability terms. It saved an estimated $25K.',
       ],
       meta: ['Remote'],
     },
@@ -322,7 +322,7 @@ export const PROJECTS = {
       lead: 'A search engine',
       rest: ` for 212 climate${_}startups.`,
       body: [
-        'A sourcing tool for investors that covers 212 climate-tech startups in 12 verticals. It ranks them on founder backgrounds, patent data and market signals.',
+        'It’s a sourcing tool for investors that covers 212 climate-tech startups in 12 verticals. It ranks them on founder backgrounds, patent data and market signals.',
         'Each search runs two ways: by meaning, with BERT embeddings in FAISS, and by keyword, with BM25. Reciprocal rank fusion merges the two result lists. Queries are expanded with synonyms, and ranking quality is measured with NDCG@10.',
       ],
       meta: [
@@ -341,7 +341,7 @@ export const PROJECTS = {
 export const WRITING = {
   id: 'writing',
   title: 'Writing',
-  note: 'Everything here is my own writing. None of it is AI‑generated.',
+  note: 'Everything here is my own writing. None of it is AI-generated.',
   memos: { label: 'Investment memos', items: [] }, // shown once there is a memo to list
   essaysLabel: 'Essays',
   essays: [
@@ -403,7 +403,7 @@ export const SKILLS = {
       lead: 'Financial modeling',
       rest: `, Excel, Bloomberg, SQL,${_}Python.`,
       body: [
-        `Tools: ${list('Excel', 'PowerPoint', 'Bloomberg', 'SQL', 'Python', 'FastAPI', 'React/TypeScript', 'Cloudflare', 'Claude Code', 'Multi\u2011Agent Orchestration', 'Salesforce')}`,
+        `Tools: ${list('Excel', 'PowerPoint', 'Bloomberg', 'SQL', 'Python', 'FastAPI', 'React/TypeScript', 'Cloudflare', 'Claude Code', 'Multi-Agent Orchestration', 'Salesforce')}`,
         `Methods: ${list('financial modeling', 'market sizing', 'competitive analysis', 'unit economics')}`,
         `Coursework: ${list('Spreadsheet Modeling', 'Linear Algebra', 'Math Foundations of CS', 'Computational Mathematics', 'Finance', 'Financial Accounting', 'Statistics', 'Business Management', 'Management Communication')}`,
       ],

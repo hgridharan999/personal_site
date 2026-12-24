@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { layoutMap, VB_H, VB_W } from './mapGeometry';
+import { layoutMap, MIN_PIN_GAP, VB_H, VB_W } from './mapGeometry';
 
 /**
  * One numbered pin. A <g> with role="button" because an SVG child cannot be a real <button>; Enter
@@ -29,11 +29,27 @@ function Pin({ pin, active, visible, onSelect }) {
       onClick={choose}
       onKeyDown={onKeyDown}
     >
-      <circle className="sp-pin-hit" r={32} />
       <circle className="sp-pin-ring" r={r + 7} />
       <circle className="sp-pin-dot" r={r} />
       <text textAnchor="middle" dominantBaseline="central">{number}</text>
     </g>
+  );
+}
+
+/**
+ * The tap target for one pin. All of these sit in a group drawn before every visible pin, so a dot
+ * always wins over a neighbour's hit area. The radius is half the layout's minimum pin gap, and the
+ * circle ignores the pin scale, so two hit areas never overlap at any size.
+ */
+function PinHit({ pin, visible, onSelect }) {
+  return (
+    <circle
+      className="sp-pin-hit"
+      r={MIN_PIN_GAP / 2}
+      aria-hidden="true"
+      style={{ transform: `translate(${pin.x.toFixed(1)}px, ${pin.y.toFixed(1)}px)`, pointerEvents: visible ? undefined : 'none' }}
+      onClick={() => onSelect(pin.i)}
+    />
   );
 }
 
@@ -50,11 +66,13 @@ export default function HikeMap({ hikes, active, visible, onSelect }) {
         {labels.map(({ key, text, x, y }) => (
           <text key={key} x={x} y={y} textAnchor="middle" className="sp-map-label">{text}</text>
         ))}
+        <g className="sp-hits">
+          {pins.map((pin) => <PinHit key={pin.i} pin={pin} visible={visible.has(pin.i)} onSelect={onSelect} />)}
+        </g>
         {pins.map((pin) => (
           <Pin key={pin.i} pin={pin} active={pin.i === active} visible={visible.has(pin.i)} onSelect={onSelect} />
         ))}
       </svg>
-      <p className="sp-status">Pick a hike or tap a pin.</p>
     </div>
   );
 }

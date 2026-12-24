@@ -12,7 +12,7 @@ const sections = [
     title: 'Privacy policy',
     body: [
       'The site collects only what it needs to work. I don’t sell or rent anything about you.',
-      'Vercel, which hosts the site, keeps standard request and error logs for security and reliability, and only for as long as those need.',
+      'Vercel, which hosts the site, keeps standard request and error logs for security and reliability, and only as long as needed.',
       'If you email me, I use what you send only to reply, and I’ll delete your emails if you ask.',
     ],
   },
