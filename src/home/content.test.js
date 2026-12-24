@@ -162,6 +162,36 @@ describe('homepage content: research and projects', () => {
   });
 });
 
+describe('homepage content: Etched and end dates', () => {
+  const plain = (text) => text.replaceAll('\u00A0', ' ');
+
+  it('lists Etched first in Experience, as a plain Jan 2027 – Jul 2027 line in San Jose', () => {
+    const etched = content.EXPERIENCE.rows[0];
+    expect(etched.co).toMatch(/Etched/);
+    expect(etched.coHref).toBe('https://www.etched.com/');
+    expect(etched.role).toBe('Intern, Acceleration team');
+    expect(plain(etched.when)).toBe('Jan 2027 – Jul 2027');
+    expect(etched.meta).toContain('San Jose, CA');
+    expect(etched.body).toBeUndefined();
+  });
+
+  it('ends Loadstone and the Entrepreneurship Club in Dec 2026', () => {
+    const loadstone = content.EXPERIENCE.rows.find((row) => row.coHref === 'https://loadstonelabs.com/');
+    const cec = content.ON_CAMPUS.rows.find((row) => row.coHref === 'https://www.cornellec.com/');
+    expect(plain(loadstone.when)).toBe('Feb 2026 – Dec 2026');
+    expect(plain(cec.when)).toBe('Sep 2025 – Dec 2026');
+    const copy = JSON.stringify([loadstone.body, cec.body]);
+    expect(copy).not.toMatch(/"(Run|Lead|Scout)\b/);
+  });
+
+  it('drops the summer 2027 internship ask everywhere', () => {
+    const offenders = allStrings.filter(({ value }) => /Summer\s+2027|S27|internships? in/i.test(plain(value)));
+    expect(offenders).toEqual([]);
+    expect(plain(content.HEADER.seek.intro + content.HEADER.seek.rest)).toMatch(/Etched/);
+    expect(JSON.stringify(content.HEADER.seek)).not.toMatch(/Loadstone/);
+  });
+});
+
 describe('homepage content: row shape', () => {
   const sections = [content.EXPERIENCE, content.ON_CAMPUS, content.RESEARCH, content.PROJECTS, content.OFF_CLOCK];
 
@@ -291,8 +321,8 @@ describe('homepage content: footer', () => {
 
   it('has the footer wording the ending renders', () => {
     const { open, updated, motion } = content.FOOTER;
-    expect(open).toMatch(/Summer.2027 internship in New.York or San.Francisco/);
-    expect(updated).toEqual({ label: 'Last updated', date: 'Oct 2026', datetime: '2026-10' });
+    expect(open.replaceAll('\u00A0', ' ')).toBe('Email is the fastest way to reach me.');
+    expect(updated).toEqual({ label: 'Last updated', date: 'Dec 2026', datetime: '2026-12' });
     expect(motion).toBeUndefined(); // no pause toggle any more
   });
 });

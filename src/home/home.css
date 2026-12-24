@@ -154,6 +154,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
   grid-template-areas: "ttl when" "line line";
   column-gap: 16px; align-items: baseline; padding: 9px 0;
 }
+.hm .row--plain { grid-template-areas: "ttl when" "line line" "meta meta"; }
 .hm .ttl { grid-area: ttl; font: 500 15px/1.55 var(--sans); color: var(--cream); text-wrap: balance; }
 .hm .ttl .role { font-weight: 400; }
 .hm a.org {
@@ -216,6 +217,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
 .hm .xp .body p + p { margin-top: 6px; }
 .hm .xp .meta { font: 400 13px/1.6 var(--sans); color: var(--muted); }
 .hm .xp .meta a { color: var(--cream); }
+.hm .row--plain .meta { grid-area: meta; margin-top: 1px; font: 400 13px/1.6 var(--sans); color: var(--muted); }
 
 /* ---------- Writing: a quiet sub-label, then essays with the date on the right ---------- */
 .hm .kicker { margin-top: 10px; font: 500 13px/1.5 var(--sans); color: var(--muted); }
@@ -242,7 +244,7 @@ html.hm-page ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.28); border-colo
 /* ---------- Phones: the date moves under the title so titles stop wrapping ---------- */
 @media (max-width: 599px) {
   .hm .xp-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ttl" "when"; }
-  .hm .row--plain { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ttl" "when" "line"; }
+  .hm .row--plain { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ttl" "when" "line" "meta"; }
   .hm .xp .when, .hm .row--plain .when { text-align: left; margin-top: 1px; }
   .hm .xp-mark { width: 12px; height: 12px; }
 }

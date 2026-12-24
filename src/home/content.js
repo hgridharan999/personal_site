@@ -40,8 +40,8 @@ export const HEADER = {
     major: `Applied Economics, AI${_}minor`,
   },
   seek: {
-    intro: `Co-founder @ Loadstone${_}Labs`,
-    rest: ` · S27 internships in strategy, investing, BA, PM${_}→${_}NYC/SF`,
+    intro: `Incoming @ Etched`,
+    rest: ` · Acceleration team, Jan–Jul${_}2027`,
   },
   actions: {
     resume: { label: 'Resume', href: RESUME_HREF, icon: 'file', sr: A11Y.pdf },
@@ -62,14 +62,23 @@ export const EXPERIENCE = {
   title: 'Experience',
   rows: [
     {
+      role: 'Intern, Acceleration team',
+      co: 'Etched',
+      coHref: 'https://www.etched.com/',
+      when: nb('Jan 2027 – Jul 2027'),
+      lead: 'Incoming',
+      rest: ` on the Acceleration${_}team.`,
+      meta: ['San Jose, CA'],
+    },
+    {
       role: 'CEO & Co-Founder',
       co: `Loadstone${_}Labs`,
       coHref: 'https://loadstonelabs.com/',
-      when: nb('Feb 2026 – now'),
+      when: nb('Feb 2026 – Dec 2026'),
       lead: 'Venture-backed',
       rest: ` water-rights data${_}platform.`,
       body: [
-        'Run a data platform for Western U.S. water rights that brings rights workflow, basin intelligence and transaction infrastructure into one place.',
+        'Ran a data platform for Western U.S. water rights that brings rights workflow, basin intelligence and transaction infrastructure into one place.',
         'Architected a pipeline that ingests 132,000+ live water-rights records a day from 44 Colorado counties into one unified schema.',
         [
           'Secured venture backing and grants from ',
@@ -147,14 +156,14 @@ export const ON_CAMPUS = {
       role: 'Co-President',
       co: `Cornell Entrepreneurship${_}Club`,
       coHref: 'https://www.cornellec.com/',
-      when: nb('Sep 2025 – now'),
+      when: nb('Sep 2025 – Dec 2026'),
       lead: 'Brought Paul Graham and Scott Nolan',
       rest: ` to${_}campus.`,
       body: [
-        'Run a speaker series bringing Paul Graham, Scott Nolan, Cory Levy and Tony Dang to campus for audiences of 150+ per talk.',
+        'Ran a speaker series bringing Paul Graham, Scott Nolan, Cory Levy and Tony Dang to campus for audiences of 150+ per talk.',
         `Startups to come out of the club have raised $100M+ in the last two${_}years.`,
         `Since Sep${_}2025 the club’s reels have drawn 850,000+ views on Instagram, and its posts 350,000+ impressions on LinkedIn.`,
-        'Scout and evaluate student-led startups across technical verticals, building investment theses and operating strategies for each.',
+        'Scouted and evaluated student-led startups across technical verticals, building investment theses and operating strategies for each.',
       ],
       meta: ['Ithaca, NY'],
     },
@@ -424,6 +433,6 @@ export const CONTACT_LINKS = [
 ];
 
 export const FOOTER = {
-  open: `Looking for a Summer${_}2027 internship in New${_}York or San${_}Francisco. Email is the fastest way to reach${_}me.`,
-  updated: { label: 'Last updated', date: 'Oct 2026', datetime: '2026-10' },
+  open: `Email is the fastest way to reach${_}me.`,
+  updated: { label: 'Last updated', date: 'Dec 2026', datetime: '2026-12' },
 };

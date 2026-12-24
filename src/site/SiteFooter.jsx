@@ -7,7 +7,7 @@ import { SmartLink } from '../home/rows';
 /**
  * The homepage's footer without the mountain: how to reach Hari, then the legal page and the date
  * the site was last updated. Copy and links come from home/content.js so both stay in step.
- * `pitch={false}` leaves out the internship line (essays don't carry it).
+ * `pitch={false}` leaves out the contact line (essays don't carry it).
  */
 export default function SiteFooter({ pitch = true }) {
   const { open, updated } = FOOTER;

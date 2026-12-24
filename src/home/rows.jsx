@@ -126,12 +126,13 @@ export function XpRow({ row }) {
 
 /** A row with nothing to open: the title, a date and the one-liner sit on the page itself. */
 export function PlainRow({ row }) {
-  const { when, lead, rest } = row;
+  const { when, lead, rest, meta } = row;
   return (
     <li className="row row--plain">
       <Ttl {...row} />
       {when && <span className="when">{yearsOf(when)}</span>}
       {lead && <Line as="p" lead={lead} rest={rest} />}
+      {meta && <Meta items={meta} />}
     </li>
   );
 }
