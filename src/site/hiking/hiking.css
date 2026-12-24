@@ -88,7 +88,6 @@
 .sp .sp-stats dt { font-size: 13px; line-height: 1.5; color: var(--muted); }
 .sp .sp-stats dd { margin: 0; font: 500 15px/1.5 var(--sans); color: var(--cream); font-variant-numeric: tabular-nums; }
 .sp .sp-detail .sp-text { max-width: 64ch; margin-top: 16px; }
-.sp .sp-hike-hl { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
 /* ---------- Desktop pointers only ---------- */
 @media (hover: hover) and (pointer: fine) {

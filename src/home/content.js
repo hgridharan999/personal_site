@@ -340,7 +340,7 @@ export const PROJECTS = {
 export const WRITING = {
   id: 'writing',
   title: 'Writing',
-  note: 'Everything here is my own writing. None of it is AI-generated.',
+  note: 'Everything here is my own writing. None of it is AI‑generated.',
   memos: { label: 'Investment memos', items: [] }, // shown once there is a memo to list
   essaysLabel: 'Essays',
   essays: [

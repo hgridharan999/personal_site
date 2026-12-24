@@ -130,7 +130,7 @@ describe('announcement', () => {
     expect(announcement({ ...base, query: '' })).toBe('');
     expect(announcement({ ...base, loading: true, error: 'x' })).toBe('Searching the index');
     expect(announcement({ ...base, error: 'Failed to fetch' })).toMatch(/^Search failed\. Couldn.t reach/);
-    expect(announcement({ ...base, count: 0 })).toBe('No startups matched "solar".');
+    expect(announcement({ ...base, count: 0 })).toBe('No startups matched “solar”.');
     expect(announcement({ ...base, count: 1 })).toBe('1 startup found');
     expect(announcement(base)).toBe('3 startups found');
   });

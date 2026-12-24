@@ -54,7 +54,7 @@ export default function ClimateSearchPage() {
     body = <Failure message={errorText(error)} onRetry={() => rerun(query)} />;
   } else if (results.length === 0) {
     const hint = filtered ? 'Try a broader term, or clear the filters.' : 'Try a broader term, or one of these.';
-    body = <Prompt title={`No startups matched "${query}".`} hint={hint} terms={EXAMPLES.slice(0, 4)} onPick={pick} />;
+    body = <Prompt title={`No startups matched “${query}”.`} hint={hint} terms={EXAMPLES.slice(0, 4)} onPick={pick} />;
   } else {
     body = <Results results={results} searchInfo={searchInfo} onVisit={(id, rank) => logClick(query, id, rank, 'click')} />;
   }

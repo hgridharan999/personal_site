@@ -101,7 +101,7 @@ export function announcement({ query, loading, error, count }) {
   if (!query) return '';
   if (loading) return 'Searching the index';
   if (error) return `Search failed. ${errorText(error)}`;
-  if (count === 0) return `No startups matched "${query}".`;
+  if (count === 0) return `No startups matched “${query}”.`;
   return `${count} ${count === 1 ? 'startup' : 'startups'} found`;
 }
 

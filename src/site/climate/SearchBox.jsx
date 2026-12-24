@@ -37,7 +37,7 @@ export default function SearchBox({ value, loading, inputRef, onChange, onSubmit
         )}
       </div>
       <p className="sp-status sp-search-hint" id="sp-query-hint">
-        Try &quot;solar panels&quot;, &quot;carbon capture&quot; or &quot;EV charging&quot;, then press Enter.
+        Try “solar energy”, “carbon capture” or “EV charging”, then press Enter.
       </p>
     </form>
   );
