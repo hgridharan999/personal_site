@@ -69,11 +69,6 @@ export function formatFunding(amount) {
   return `$${amount}`;
 }
 
-/** 0.923 becomes "92%". Empty when the API sent no score. */
-export function formatScore(score) {
-  return Number.isFinite(score) ? `${Math.round(score * 100)}%` : '';
-}
-
 // The old card printed "Undisclosed raised" for a zero; this reads as a sentence.
 function fundingPart(funding) {
   if (!Number.isFinite(funding)) return '';

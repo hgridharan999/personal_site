@@ -1,11 +1,10 @@
 import { A11Y, NBSP } from '../../home/content';
-import { formatScore, metaParts } from './search';
+import { metaParts } from './search';
 
 // A startup with no website gets a web search for its name, as the old card did.
 const searchUrl = (name) => `https://www.google.com/search?q=${encodeURIComponent(`${name} climate startup`)}`;
 
-function Result({ startup, score, onVisit }) {
-  const match = formatScore(score);
+function Result({ startup, onVisit }) {
   const hasSite = Boolean(startup.website_url);
   return (
     <li className="row row--plain sp-result">
@@ -22,7 +21,6 @@ function Result({ startup, score, onVisit }) {
           <span className="sr-only">{hasSite ? A11Y.newTab : ' (web search, opens in new tab)'}</span>
         </a>
       </span>
-      {match && <span className="when">{match}<span className="sr-only"> match</span></span>}
       {startup.short_description && <p className="line">{startup.short_description}</p>}
       <p className="sp-result-meta">{metaParts(startup).join(' · ')}</p>
     </li>
@@ -43,11 +41,10 @@ export default function Results({ results, searchInfo, onVisit }) {
         </p>
       </div>
       <ol className="sp-results" role="list">
-        {results.map(({ startup, score }, index) => (
+        {results.map(({ startup }, index) => (
           <Result
             key={startup.id ?? `${startup.name}-${index}`}
             startup={startup}
-            score={score}
             onVisit={() => onVisit(startup.id, index)}
           />
         ))}

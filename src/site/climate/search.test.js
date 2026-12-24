@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   EMPTY_FORM, EXAMPLES, VERTICALS, activeCount, announcement, cleanYear, errorText, formatFunding,
-  formatScore, humanize, metaParts, sameFilters, toParams, topVerticals,
+  humanize, metaParts, sameFilters, toParams, topVerticals,
 } from './search';
 
 describe('toParams', () => {
@@ -68,14 +68,6 @@ describe('formatFunding', () => {
 
   it('calls zero, missing and bad amounts undisclosed', () => {
     for (const bad of [0, undefined, null, NaN, -5]) expect(formatFunding(bad)).toBe('Undisclosed');
-  });
-});
-
-describe('formatScore', () => {
-  it('rounds to a percent and tolerates a missing score', () => {
-    expect(formatScore(0.923)).toBe('92%');
-    expect(formatScore(1)).toBe('100%');
-    expect(formatScore(undefined)).toBe('');
   });
 });
 
