@@ -190,6 +190,23 @@ describe('homepage content: Etched and end dates', () => {
     expect(copy).not.toMatch(/"(Run|Lead|Scout)\b/);
   });
 
+  it('ends CVC and Armada in Dec 2026 too, in past tense', () => {
+    const cvc = content.ON_CAMPUS.rows.find((row) => row.coHref === 'https://cornellvc.com/');
+    const armada = content.ON_CAMPUS.rows.find((row) => row.coHref === 'https://armada.build/');
+    expect(plain(cvc.when)).toBe('Sep 2026 – Dec 2026');
+    expect(plain(armada.when)).toBe('Jan 2026 – Dec 2026');
+    expect(plain(JSON.stringify([cvc.body, armada.body]))).not.toMatch(/"(Run|Lead|Build)\b|It covers/);
+  });
+
+  it('counts the club reels at 1M+ views', () => {
+    const cec = content.ON_CAMPUS.rows.find((row) => row.coHref === 'https://www.cornellec.com/');
+    expect(plain(JSON.stringify(cec.body))).toContain('reels have drawn 1M+ views');
+  });
+
+  it('announces the Texas research as a question in progress', () => {
+    expect(content.ANNOUNCEMENT.text).toBe('In progress: did power stocks price the Texas upset?');
+  });
+
   it('drops the summer 2027 internship ask everywhere', () => {
     const offenders = allStrings.filter(({ value }) => /Summer\s+2027|S27|internships? in/i.test(plain(value)));
     expect(offenders).toEqual([]);

@@ -101,7 +101,7 @@ export const HIKES_BY_STATE = [
         coords: [34.4483, -119.6640],
         photos: [],
         review: 'Starts light, then a crazy river crossing, then a 60° incline up a mountain, then a 70–85° cable-assisted descent to the actual falls. From there, climbed another mountain to see all seven falls together. Genuinely technical.',
-        highlights: ['85° incline', 'Cable descent', 'Technical climb'] },
+        highlights: ['75° incline', 'Cable descent', 'Technical climb'] },
       { name: 'Escondido Falls', location: 'Malibu, California', date: 'January 2026', elevation: '400 ft', distance: '3.8 mi', difficulty: 'Easy',
         coords: [34.0370, -118.7690],
         photos: ['/hikes/escondido-1.jpg', '/hikes/escondido-2.jpg', '/hikes/escondido-3.jpg', '/hikes/escondido-4.jpg'],

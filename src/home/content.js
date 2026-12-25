@@ -161,7 +161,7 @@ export const ON_CAMPUS = {
       body: [
         'Ran a speaker series that brought Paul Graham, Scott Nolan, Cory Levy and Tony Dang to campus. Each talk drew 150+ people.',
         `Startups to come out of the club have raised $100M+ in the last two${_}years.`,
-        `Since Sep${_}2025 the club’s reels have drawn 850,000+ views on Instagram, and its posts 350,000+ impressions on LinkedIn.`,
+        `Since Sep${_}2025 the club’s reels have drawn 1M+ views on Instagram, and its posts 350,000+ impressions on LinkedIn.`,
         'Scouted student-led startups in technical fields and wrote an investment thesis and operating plan for each.',
       ],
       meta: ['Ithaca, NY'],
@@ -170,14 +170,14 @@ export const ON_CAMPUS = {
       role: 'Analyst',
       co: `Cornell Venture${_}Capital`,
       coHref: 'https://cornellvc.com/',
-      when: nb('Sep 2026 – now'),
+      when: nb('Sep 2026 – Dec 2026'),
       lead: 'Biotech M&A diligence',
       rest: ` for RA${_}Capital.`,
       body: [
         [
-          'Lead a workstream on CVC’s project for ',
+          'Led a workstream on CVC’s project for ',
           { text: `RA${_}Capital`, href: 'https://www.racap.com/' },
-          ', a biotech crossover fund. It covers market conditions and which assets to prioritize, including M&A targets and how they fit pharma pipelines.',
+          ', a biotech crossover fund. It covered market conditions and which assets to prioritize, including M&A targets and how they fit pharma pipelines.',
         ],
         [
           'Built a pipeline of AI agents that sources deals for ',
@@ -191,7 +191,7 @@ export const ON_CAMPUS = {
       role: 'Builder',
       co: `Cornell${_}Armada`,
       coHref: 'https://armada.build/',
-      when: nb('Jan 2026 – now'),
+      when: nb('Jan 2026 – Dec 2026'),
       lead: 'A YC-backed community',
       rest: ` of Cornell${_}builders.`,
       body: [
@@ -231,7 +231,7 @@ export const RESEARCH = {
 // The slim line above the header on the homepage. Bump the key's suffix for the next announcement
 // so an earlier dismissal does not hide it.
 export const ANNOUNCEMENT = {
-  text: 'New research: how Wall Street priced the Texas governor upset',
+  text: 'In progress: did power stocks price the Texas upset?',
   href: `${RESEARCH_URL}/kalshi-texas-governor`,
   storageKey: 'hg:announce:research-2026-12',
   dismissLabel: 'Dismiss announcement',
